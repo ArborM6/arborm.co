@@ -19,7 +19,7 @@ const content = {
       refund: "退款政策",
     },
     footer: {
-      copyright: "2026 合肥阿博木科技有限公司 版权所有",
+      copyright: "2026 合肥阿博木科技有限责任公司 版权所有",
     },
   },
   'zh-Hant': {
@@ -34,7 +34,7 @@ const content = {
       refund: "退款政策",
     },
     footer: {
-      copyright: "2026 合肥阿博木科技有限公司 版權所有",
+      copyright: "2026 合肥阿博木科技有限責任公司 版權所有",
     },
   },
   en: {

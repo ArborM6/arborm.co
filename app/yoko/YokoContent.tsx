@@ -30,7 +30,7 @@ const content = {
       facebook: "Facebook",
       instagram: "Instagram",
     },
-    footer: { copyright: "2026 合肥阿博木科技有限公司 版权所有" },
+    footer: { copyright: "2026 合肥阿博木科技有限责任公司 版权所有" },
   },
   "zh-Hant": {
     back: "返回",
@@ -54,7 +54,7 @@ const content = {
       facebook: "Facebook",
       instagram: "Instagram",
     },
-    footer: { copyright: "2026 合肥阿博木科技有限公司 版權所有" },
+    footer: { copyright: "2026 合肥阿博木科技有限責任公司 版權所有" },
   },
   en: {
     back: "Back",
