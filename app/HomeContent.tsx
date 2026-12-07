@@ -346,29 +346,29 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
                 <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.status}</h3>
                 <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
               </div>
-              <div className="flex items-center justify-center gap-3">
+              <div className="w-full flex items-center justify-between">
                 <Image
                   src="/foryou-icon.jpg"
                   alt={t.work.app2.name}
-                  width={48}
-                  height={48}
-                  className="w-12 h-12 rounded-[14px] shadow-sm object-cover"
+                  width={64}
+                  height={64}
+                  className="w-16 h-16 rounded-[14px] shadow-sm object-cover"
                 />
-                <span className="w-12 h-12 rounded-[14px] overflow-hidden bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
+                <span className="w-16 h-16 rounded-[14px] overflow-hidden bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
                   <Image
                     src="/the-thousand-year-cat-icon.png"
                     alt="喵千岁"
-                    width={48}
-                    height={48}
+                    width={64}
+                    height={64}
                     className="w-full h-full object-contain"
                   />
                 </span>
-                <span className="w-12 h-12 rounded-[14px] overflow-hidden flex items-center justify-center">
+                <span className="w-16 h-16 rounded-[14px] overflow-hidden flex items-center justify-center">
                   <Image
                     src="/hot-springs-together-icon.png"
                     alt="泡温泉"
-                    width={48}
-                    height={48}
+                    width={64}
+                    height={64}
                     className="w-full h-full object-contain"
                   />
                 </span>
