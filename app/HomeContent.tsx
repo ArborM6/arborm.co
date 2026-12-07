@@ -342,7 +342,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
 
             {/* App 2: 为你 — display only (no public link while in development) */}
             <div className="rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 md:col-start-1 md:row-start-3">
-              <div className="mb-4">
+              <div className="mb-4 w-full text-center">
                 <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.status}</h3>
                 <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
               </div>
