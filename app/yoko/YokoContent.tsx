@@ -13,8 +13,6 @@ import {
   siX,
   siFacebook,
   siInstagram,
-  siArtstation,
-  siPixiv,
 } from "simple-icons"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
 
@@ -219,42 +217,41 @@ const novels = [
   },
 ]
 
-// Game titles and store pages stay private until announced: placeholders only, never links.
-const games = [
-  { key: "a" as const, src: "/game-placeholder-a.svg" },
-  { key: "b" as const, src: "/game-placeholder-b.svg" },
+// Game titles and store pages stay private until announced: tiles are never links.
+// "icon" = square app icon (shown uncropped like the app tiles); "cover" = portrait placeholder.
+const games: { key: "a" | "b"; src: string; kind: "icon" | "cover" }[] = [
+  { key: "a", src: "/the-thousand-year-cat-icon.png", kind: "icon" },
+  { key: "b", src: "/game-placeholder-b.svg", kind: "cover" },
 ]
 
-/** Huaban has no Simple Icons slug: original five-petal mark (花瓣 = "petals") in Huaban red. */
-const huabanPetalsPath =
-  "M12 9.8A3.1 4.6 0 1 1 12 0.6A3.1 4.6 0 1 1 12 9.8ZM14.09 11.32A3.1 4.6 72 1 1 22.84 8.48A3.1 4.6 72 1 1 14.09 11.32ZM13.29 13.78A3.1 4.6 144 1 1 18.7 21.22A3.1 4.6 144 1 1 13.29 13.78ZM10.71 13.78A3.1 4.6 216 1 1 5.3 21.22A3.1 4.6 216 1 1 10.71 13.78ZM9.91 11.32A3.1 4.6 288 1 1 1.16 8.48A3.1 4.6 288 1 1 9.91 11.32Z"
-
+// Official brand assets: ArtStation brand pack logomark (dark), Pixiv CDN apple-touch-icon, huaban.com header logo.
 const illustrations: {
   id: IllustrationId
-  title: string
-  hex: string
-  path: string
+  src: string
+  tileClass: string
+  imageClass: string
   href: string
 }[] = [
   {
     id: "artstation",
-    title: siArtstation.title,
-    hex: siArtstation.hex,
-    path: siArtstation.path,
+    src: "/icon-artstation.svg",
+    // The logomark canvas is not square; letterbox it on its own #171717 background instead of stretching.
+    tileClass: "bg-[#171717]",
+    imageClass: "object-contain",
     href: "https://www.artstation.com/6cat",
   },
   {
     id: "pixiv",
-    title: siPixiv.title,
-    hex: siPixiv.hex,
-    path: siPixiv.path,
+    src: "/icon-pixiv.png",
+    tileClass: "bg-[#0097FA]",
+    imageClass: "object-cover",
     href: "https://www.pixiv.net/users/1811084",
   },
   {
     id: "huaban",
-    title: "Huaban",
-    hex: "E8394D",
-    path: huabanPetalsPath,
+    src: "/icon-huaban.svg",
+    tileClass: "bg-white border border-black/[0.06]",
+    imageClass: "object-contain p-3 md:p-3.5",
     href: "https://huaban.com/boards/15855741",
   },
 ]
@@ -498,13 +495,26 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
               <WorksCard title={t.games}>
                 {games.map((game) => (
                   <div key={game.key} className={worksTileClass} aria-label={`${t.games}: ${t.inDev}`} title={t.inDev}>
-                    <Image
-                      src={game.src}
-                      alt=""
-                      width={72}
-                      height={100}
-                      className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover"
-                    />
+                    {game.kind === "icon" ? (
+                      // Same slot height as the portrait placeholder so both labels line up.
+                      <span className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] flex items-center justify-center">
+                        <Image
+                          src={game.src}
+                          alt=""
+                          width={72}
+                          height={72}
+                          className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm object-contain"
+                        />
+                      </span>
+                    ) : (
+                      <Image
+                        src={game.src}
+                        alt=""
+                        width={72}
+                        height={100}
+                        className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover"
+                      />
+                    )}
                     <span className="max-w-[4.75rem] md:max-w-[5.25rem] text-xs md:text-sm font-medium leading-tight text-foreground/55">
                       {t.inDev}
                     </span>
@@ -513,7 +523,7 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
               </WorksCard>
 
               <WorksCard title={t.illustrations}>
-                {illustrations.map(({ id, title, hex, path, href }) => {
+                {illustrations.map(({ id, src, tileClass, imageClass, href }) => {
                   const label = t.illustrationLabels[id]
                   return (
                     <a
@@ -526,10 +536,10 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
                       className={`group ${worksTileClass}`}
                     >
                       <span
-                        className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm border border-black/[0.06] bg-white flex items-center justify-center"
+                        className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm overflow-hidden flex items-center justify-center ${tileClass}`}
                         aria-hidden="true"
                       >
-                        <BrandIcon path={path} title={title} hex={hex} className="w-8 h-8 md:w-9 md:h-9" />
+                        <Image src={src} alt="" width={72} height={72} className={`w-full h-full ${imageClass}`} />
                       </span>
                       <span className="inline-flex items-center gap-0.5 text-xs md:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
                         <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{label}</span>
