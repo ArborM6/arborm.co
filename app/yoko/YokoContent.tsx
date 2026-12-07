@@ -20,6 +20,8 @@ const content = {
   "zh-Hans": {
     back: "返回",
     bio: "脑子里总是长出一些奇怪的问题",
+    bioRole: "前游戏原画师｜独立开发中｜",
+    bioExplore: "玩摄影，写小说，做自媒体，用各种形式探索人生实验。",
     social: "自媒体",
     apps: "应用",
     novels: "小说",
@@ -48,6 +50,8 @@ const content = {
   "zh-Hant": {
     back: "返回",
     bio: "脑子里总是长出一些奇怪的问题",
+    bioRole: "前遊戲原畫師｜獨立開發中｜",
+    bioExplore: "玩攝影，寫小說，做自媒體，用各種形式探索人生實驗。",
     social: "自媒體",
     apps: "應用",
     novels: "小說",
@@ -76,6 +80,8 @@ const content = {
   en: {
     back: "Back",
     bio: "Strange questions keep growing in my mind",
+    bioRole: "Former game concept artist | Independently developing |",
+    bioExplore: "I do photography, write novels, and make self-media, exploring life experiments in various forms.",
     social: "Self-media",
     apps: "Apps",
     novels: "Novels",
@@ -218,10 +224,11 @@ const novels = [
 ]
 
 // Game titles and store pages stay private until announced: tiles are never links.
-// "icon" = square app icon (shown uncropped like the app tiles); "cover" = portrait placeholder.
-const games: { key: "a" | "b"; src: string; kind: "icon" | "cover" }[] = [
-  { key: "a", src: "/the-thousand-year-cat-icon.png", kind: "icon" },
-  { key: "b", src: "/game-placeholder-b.svg", kind: "cover" },
+const games: { key: "a" | "b"; src: string; tileClass: string }[] = [
+  // White-field icon: same subtle edge as the 花瓣 tile so it does not wash out on the light card.
+  { key: "a", src: "/the-thousand-year-cat-icon.png", tileClass: "bg-white border border-black/[0.06] shadow-sm" },
+  // Icon has its own rounded shape and baked shadow; a box shadow would peek past its larger corner radius.
+  { key: "b", src: "/hot-springs-together-icon.png", tileClass: "" },
 ]
 
 // Official brand assets: ArtStation brand pack logomark (dark), Pixiv CDN apple-touch-icon, huaban.com header logo.
@@ -373,7 +380,11 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
             priority
           />
           <h1 className="text-2xl md:text-3xl font-medium tracking-[0.12em] mb-4">Yoko</h1>
-          <p className="text-base md:text-lg text-foreground/60 leading-relaxed">{t.bio}</p>
+          <div className="text-base md:text-lg text-foreground/60 leading-relaxed space-y-1">
+            <p>{t.bio}</p>
+            <p>{t.bioRole}</p>
+            <p>{t.bioExplore}</p>
+          </div>
         </div>
 
         <section className="mt-12">
@@ -421,6 +432,8 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
                 {apps.map((app) => {
                   const name = appName(app.key)
                   const isLive = Boolean(app.href)
+                  const caption = app.key === "foryou" ? t.inDev : name
+                  const tileLabel = caption === name ? name : `${name}: ${caption}`
                   const body = (
                     <>
                       <Image
@@ -437,14 +450,14 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
                             : "text-foreground/80"
                         }`}
                       >
-                        <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
+                        <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{caption}</span>
                         {isLive && <LinkArrow />}
                       </span>
                     </>
                   )
                   if (!isLive || !app.href) {
                     return (
-                      <div key={app.key} className={worksTileClass} aria-label={name} title={name}>
+                      <div key={app.key} className={worksTileClass} aria-label={tileLabel} title={tileLabel}>
                         {body}
                       </div>
                     )
@@ -495,26 +508,12 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
               <WorksCard title={t.games}>
                 {games.map((game) => (
                   <div key={game.key} className={worksTileClass} aria-label={`${t.games}: ${t.inDev}`} title={t.inDev}>
-                    {game.kind === "icon" ? (
-                      // Same slot height as the portrait placeholder so both labels line up.
-                      <span className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] flex items-center justify-center">
-                        <Image
-                          src={game.src}
-                          alt=""
-                          width={72}
-                          height={72}
-                          className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm object-contain"
-                        />
-                      </span>
-                    ) : (
-                      <Image
-                        src={game.src}
-                        alt=""
-                        width={72}
-                        height={100}
-                        className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover"
-                      />
-                    )}
+                    <span
+                      className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] overflow-hidden flex items-center justify-center ${game.tileClass}`}
+                      aria-hidden="true"
+                    >
+                      <Image src={game.src} alt="" width={72} height={72} className="w-full h-full object-contain" />
+                    </span>
                     <span className="max-w-[4.75rem] md:max-w-[5.25rem] text-xs md:text-sm font-medium leading-tight text-foreground/55">
                       {t.inDev}
                     </span>
