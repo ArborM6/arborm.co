@@ -286,15 +286,34 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
         </div>
       </section>
 
-      {/* Work */}
+      {/* Work + Authors: each author sits above their own works column */}
       <section id="work" className="bg-white">
         <div className="max-w-5xl mx-auto px-6 md:px-12 py-16 md:py-20">
           <h2 className="text-2xl md:text-3xl font-light text-center mb-12 tracking-[0.25em] text-foreground/80">
             {t.work.title}
           </h2>
           <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1px_1fr] gap-6 md:gap-x-10">
+            {/* Author: Yoko */}
+            <div className="flex flex-col items-center text-center md:col-start-1 md:row-start-1">
+              <Link href="/yoko" className="group flex flex-col items-center mb-2">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 transition-transform duration-300 group-hover:scale-[1.03]">
+                  <Image
+                    src="/author-yoko.jpg"
+                    alt={t.authors.yoko.name}
+                    fill
+                    className="rounded-full object-cover"
+                  />
+                </div>
+                <h3 className="flex items-center gap-1 text-lg md:text-xl font-medium group-hover:text-foreground/65 transition-colors">
+                  {t.authors.yoko.name}
+                  <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </h3>
+              </Link>
+              <p className="text-sm text-foreground/50">{t.authors.yoko.bio}</p>
+            </div>
+
             {/* App 1: 独木成林 */}
-            <a href="https://banyanforest.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-1 md:row-start-1">
+            <a href="https://banyanforest.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-1 md:row-start-2">
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/dumuchenglin-icon.jpg"
@@ -325,7 +344,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
             </a>
 
             {/* App 2: 为你 — display only (no public link while in development) */}
-            <div className="rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 md:col-start-1 md:row-start-2">
+            <div className="rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 md:col-start-1 md:row-start-3">
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/foryou-icon.jpg"
@@ -349,11 +368,27 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
               </p>
             </div>
 
-            {/* Vertical divider between columns */}
-            <div className="hidden md:block md:col-start-2 md:row-start-1 md:row-span-2 w-px bg-black/10" />
+            {/* Author: AAAcat */}
+            <div className="flex flex-col items-center text-center mt-6 md:mt-0 md:col-start-3 md:row-start-1">
+              <a href="https://aaacat.com" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center mb-2">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 transition-transform duration-300 group-hover:scale-[1.03]">
+                  <Image
+                    src="/author-aaacat.jpg"
+                    alt={t.authors.aaacat.name}
+                    fill
+                    className="rounded-full object-cover"
+                  />
+                </div>
+                <h3 className="flex items-center gap-1 text-lg md:text-xl font-medium group-hover:text-foreground/65 transition-colors">
+                  {t.authors.aaacat.name}
+                  <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </h3>
+              </a>
+              <p className="text-sm text-foreground/50">{t.authors.aaacat.bio}</p>
+            </div>
 
             {/* App 3: 回响 ECHO */}
-            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-1 md:row-span-2 md:self-start">
+            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-2 md:row-span-2 md:self-start">
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/echo-icon.png"
@@ -377,54 +412,9 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
                 {t.work.app3.year}
               </p>
             </a>
-          </div>
-        </div>
-      </section>
 
-      {/* Authors */}
-      <section id="authors" className="bg-neutral-50">
-        <div className="max-w-5xl mx-auto px-6 md:px-12 py-16 md:py-20">
-          <h2 className="text-2xl md:text-3xl font-light text-center mb-12 tracking-[0.25em] text-foreground/80">
-            {t.authors.title}
-          </h2>
-          <div className="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
-            {/* Yoko */}
-            <div className="flex flex-col items-center text-center">
-              <Link href="/yoko" className="group flex flex-col items-center mb-2">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 transition-transform duration-300 group-hover:scale-[1.03]">
-                  <Image
-                    src="/author-yoko.jpg"
-                    alt={t.authors.yoko.name}
-                    fill
-                    className="rounded-full object-cover"
-                  />
-                </div>
-                <h3 className="flex items-center gap-1 text-lg md:text-xl font-medium group-hover:text-foreground/65 transition-colors">
-                  {t.authors.yoko.name}
-                  <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </h3>
-              </Link>
-              <p className="text-sm text-foreground/50">{t.authors.yoko.bio}</p>
-            </div>
-
-            {/* AAAcat */}
-            <div className="flex flex-col items-center text-center">
-              <a href="https://aaacat.com" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center mb-2">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 transition-transform duration-300 group-hover:scale-[1.03]">
-                  <Image
-                    src="/author-aaacat.jpg"
-                    alt={t.authors.aaacat.name}
-                    fill
-                    className="rounded-full object-cover"
-                  />
-                </div>
-                <h3 className="flex items-center gap-1 text-lg md:text-xl font-medium group-hover:text-foreground/65 transition-colors">
-                  {t.authors.aaacat.name}
-                  <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </h3>
-              </a>
-              <p className="text-sm text-foreground/50">{t.authors.aaacat.bio}</p>
-            </div>
+            {/* Vertical divider between columns */}
+            <div className="hidden md:block md:col-start-2 md:row-start-1 md:row-span-3 w-px bg-black/10" />
           </div>
         </div>
       </section>
