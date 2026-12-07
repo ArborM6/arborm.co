@@ -202,17 +202,17 @@ const novels = [
   // Fanqie/常读 share short links (changdunovel.com) decoded from poster QRs; open in new tab.
   {
     key: "beige" as const,
-    src: "/novel-beige.jpg",
+    src: "/novel-beige-square.jpg",
     href: "https://changdunovel.com/t/LLIokIRJoPc/",
   },
   {
     key: "yuji" as const,
-    src: "/novel-yuji.jpg",
+    src: "/novel-yuji-square.jpg",
     href: "https://changdunovel.com/t/k_eyyl9xBrE/",
   },
   {
     key: "yeluo" as const,
-    src: "/novel-yeluo.jpg",
+    src: "/novel-yeluo-square.jpg",
     href: "https://changdunovel.com/t/Ew3qZm52LAM/",
   },
 ]
@@ -480,8 +480,8 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
                         src={novel.src}
                         alt={name}
                         width={72}
-                        height={100}
-                        className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover object-top"
+                        height={72}
+                        className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm object-cover"
                       />
                       <span className="inline-flex items-center gap-0.5 text-xs md:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
                         <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
