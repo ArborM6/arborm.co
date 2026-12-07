@@ -28,8 +28,7 @@ const content = {
       app2: {
         name: "为你",
         tagline: "一份用心准备的礼物",
-        description: "正在精心打磨中",
-        year: "2027",
+        status: "开发中",
       },
       app3: {
         name: "回响",
@@ -80,8 +79,7 @@ const content = {
       app2: {
         name: "為你",
         tagline: "一份用心準備的禮物",
-        description: "正在精心打磨中",
-        year: "2027",
+        status: "開發中",
       },
       app3: {
         name: "回響",
@@ -132,8 +130,7 @@ const content = {
       app2: {
         name: "For You",
         tagline: "A gift crafted with care",
-        description: "Being carefully crafted",
-        year: "2027",
+        status: "In Development",
       },
       app3: {
         name: "Echo",
@@ -355,17 +352,38 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
                 />
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.name}</h3>
+                    <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.status}</h3>
                   </div>
                   <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
                 </div>
               </div>
-              <p className="text-foreground/45 leading-[1.8] text-sm mb-4">
-                {t.work.app2.description}
-              </p>
-              <p className="text-foreground/30 text-xs tracking-widest uppercase">
-                {t.work.app2.year}
-              </p>
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/foryou-icon.jpg"
+                  alt={t.work.app2.name}
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-[14px] shadow-sm object-cover"
+                />
+                <span className="w-12 h-12 rounded-[14px] overflow-hidden bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
+                  <Image
+                    src="/the-thousand-year-cat-icon.png"
+                    alt="喵千岁"
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <span className="w-12 h-12 rounded-[14px] overflow-hidden flex items-center justify-center">
+                  <Image
+                    src="/hot-springs-together-icon.png"
+                    alt="泡温泉"
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+              </div>
             </div>
 
             {/* Author: AAAcat */}
