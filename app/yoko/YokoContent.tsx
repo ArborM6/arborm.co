@@ -1,10 +1,21 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
-import { siXiaohongshu, siTiktok, siYoutube, siThreads, siBilibili, siX, siFacebook, siInstagram } from "simple-icons"
+import {
+  siXiaohongshu,
+  siTiktok,
+  siYoutube,
+  siThreads,
+  siBilibili,
+  siX,
+  siFacebook,
+  siInstagram,
+  siArtstation,
+  siPixiv,
+} from "simple-icons"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
 
 const content = {
@@ -19,6 +30,10 @@ const content = {
     novelBeige: "碑歌",
     novelYuji: "雩祭",
     novelYeluo: "叶落",
+    games: "游戏",
+    inDev: "开发中",
+    illustrations: "插画",
+    illustrationLabels: { artstation: "ArtStation", pixiv: "Pixiv", huaban: "花瓣" },
     socialLabels: {
       xiaohongshu: "小红书",
       douyin: "抖音",
@@ -43,6 +58,10 @@ const content = {
     novelBeige: "碑歌",
     novelYuji: "雩祭",
     novelYeluo: "葉落",
+    games: "遊戲",
+    inDev: "開發中",
+    illustrations: "插畫",
+    illustrationLabels: { artstation: "ArtStation", pixiv: "Pixiv", huaban: "花瓣" },
     socialLabels: {
       xiaohongshu: "小紅書",
       douyin: "抖音",
@@ -67,6 +86,10 @@ const content = {
     novelBeige: "碑歌",
     novelYuji: "雩祭",
     novelYeluo: "叶落",
+    games: "Games",
+    inDev: "In Development",
+    illustrations: "Illustrations",
+    illustrationLabels: { artstation: "ArtStation", pixiv: "Pixiv", huaban: "Huaban" },
     socialLabels: {
       xiaohongshu: "Xiaohongshu",
       douyin: "Douyin",
@@ -83,6 +106,7 @@ const content = {
 } as const
 
 type SocialId = keyof (typeof content)["zh-Hans"]["socialLabels"]
+type IllustrationId = keyof (typeof content)["zh-Hans"]["illustrationLabels"]
 
 /** Simple Icons brand marks (CC0). Douyin has no separate slug — TikTok glyph reused. */
 const socials: {
@@ -195,13 +219,81 @@ const novels = [
   },
 ]
 
-function BrandIcon({ path, title, hex }: { path: string; title: string; hex: string }) {
+// Game titles and store pages stay private until announced: placeholders only, never links.
+const games = [
+  { key: "a" as const, src: "/game-placeholder-a.svg" },
+  { key: "b" as const, src: "/game-placeholder-b.svg" },
+]
+
+/** Huaban has no Simple Icons slug: original five-petal mark (花瓣 = "petals") in Huaban red. */
+const huabanPetalsPath =
+  "M12 9.8A3.1 4.6 0 1 1 12 0.6A3.1 4.6 0 1 1 12 9.8ZM14.09 11.32A3.1 4.6 72 1 1 22.84 8.48A3.1 4.6 72 1 1 14.09 11.32ZM13.29 13.78A3.1 4.6 144 1 1 18.7 21.22A3.1 4.6 144 1 1 13.29 13.78ZM10.71 13.78A3.1 4.6 216 1 1 5.3 21.22A3.1 4.6 216 1 1 10.71 13.78ZM9.91 11.32A3.1 4.6 288 1 1 1.16 8.48A3.1 4.6 288 1 1 9.91 11.32Z"
+
+const illustrations: {
+  id: IllustrationId
+  title: string
+  hex: string
+  path: string
+  href: string
+}[] = [
+  {
+    id: "artstation",
+    title: siArtstation.title,
+    hex: siArtstation.hex,
+    path: siArtstation.path,
+    href: "https://www.artstation.com/6cat",
+  },
+  {
+    id: "pixiv",
+    title: siPixiv.title,
+    hex: siPixiv.hex,
+    path: siPixiv.path,
+    href: "https://www.pixiv.net/users/1811084",
+  },
+  {
+    id: "huaban",
+    title: "Huaban",
+    hex: "E8394D",
+    path: huabanPetalsPath,
+    href: "https://huaban.com/boards/15855741",
+  },
+]
+
+const worksTileClass = "flex flex-col items-center gap-2 w-[4.75rem] md:w-[5.25rem] text-center"
+
+function LinkArrow() {
+  return (
+    <ArrowUpRight className="w-3 h-3 shrink-0 text-foreground/30 group-hover:text-foreground/55 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+  )
+}
+
+function WorksCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col rounded-2xl border border-black/[0.06] bg-neutral-50/60 p-5 md:p-6">
+      <h3 className="text-sm font-medium tracking-[0.2em] text-foreground/45 uppercase mb-4 text-center">{title}</h3>
+      {/* md gap is tighter so three novel covers fit on one row in a half-width card. */}
+      <div className="flex-1 flex flex-wrap content-center justify-center gap-4 md:gap-3 lg:gap-5">{children}</div>
+    </div>
+  )
+}
+
+function BrandIcon({
+  path,
+  title,
+  hex,
+  className = "w-5 h-5",
+}: {
+  path: string
+  title: string
+  hex: string
+  className?: string
+}) {
   return (
     <svg
       role="img"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-5 h-5"
+      className={className}
       aria-hidden="true"
     >
       <title>{title}</title>
@@ -273,7 +365,7 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
         </nav>
       </header>
 
-      <div className="flex-1 w-full max-w-3xl mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-20">
+      <div className="flex-1 w-full max-w-4xl mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-20">
         <div className="text-center">
           <Image
             src="/author-yoko.jpg"
@@ -326,98 +418,127 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4">
-              <div className="rounded-2xl border border-black/[0.06] bg-neutral-50/60 p-5 md:p-6">
-                <h3 className="text-sm font-medium tracking-[0.2em] text-foreground/45 uppercase mb-4 text-center">
-                  {t.apps}
-                </h3>
-                <div className="flex flex-wrap justify-center gap-4 md:gap-5">
-                  {apps.map((app) => {
-                    const name = appName(app.key)
-                    const isLive = Boolean(app.href)
-                    const body = (
-                      <>
-                        <Image
-                          src={app.src}
-                          alt={name}
-                          width={72}
-                          height={72}
-                          className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm object-cover"
-                        />
-                        <span
-                          className={`inline-flex items-center gap-0.5 text-xs md:text-sm font-medium ${
-                            isLive
-                              ? "text-foreground/80 group-hover:text-foreground transition-colors"
-                              : "text-foreground/80"
-                          }`}
-                        >
-                          <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
-                          {isLive && (
-                            <ArrowUpRight className="w-3 h-3 shrink-0 text-foreground/30 group-hover:text-foreground/55 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                          )}
-                        </span>
-                      </>
-                    )
-                    if (!isLive || !app.href) {
-                      return (
-                        <div
-                          key={app.key}
-                          className="flex flex-col items-center gap-2 w-[4.75rem] md:w-[5.25rem] text-center"
-                          aria-label={name}
-                          title={name}
-                        >
-                          {body}
-                        </div>
-                      )
-                    }
-                    return (
-                      <a
-                        key={app.key}
-                        href={app.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex flex-col items-center gap-2 w-[4.75rem] md:w-[5.25rem] text-center"
+            {/* Column-first flow on md+: left = apps + novels, right = games + illustrations. Mobile keeps DOM order. */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-2 md:grid-flow-col">
+              <WorksCard title={t.apps}>
+                {apps.map((app) => {
+                  const name = appName(app.key)
+                  const isLive = Boolean(app.href)
+                  const body = (
+                    <>
+                      <Image
+                        src={app.src}
+                        alt={name}
+                        width={72}
+                        height={72}
+                        className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm object-cover"
+                      />
+                      <span
+                        className={`inline-flex items-center gap-0.5 text-xs md:text-sm font-medium ${
+                          isLive
+                            ? "text-foreground/80 group-hover:text-foreground transition-colors"
+                            : "text-foreground/80"
+                        }`}
                       >
+                        <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
+                        {isLive && <LinkArrow />}
+                      </span>
+                    </>
+                  )
+                  if (!isLive || !app.href) {
+                    return (
+                      <div key={app.key} className={worksTileClass} aria-label={name} title={name}>
                         {body}
-                      </a>
+                      </div>
                     )
-                  })}
-                </div>
-              </div>
+                  }
+                  return (
+                    <a
+                      key={app.key}
+                      href={app.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group ${worksTileClass}`}
+                    >
+                      {body}
+                    </a>
+                  )
+                })}
+              </WorksCard>
 
-              <div className="rounded-2xl border border-black/[0.06] bg-neutral-50/60 p-5 md:p-6">
-                <h3 className="text-sm font-medium tracking-[0.2em] text-foreground/45 uppercase mb-4 text-center">
-                  {t.novels}
-                </h3>
-                <div className="flex flex-wrap justify-center gap-4 md:gap-5">
-                  {novels.map((novel) => {
-                    const name = novelName(novel.key)
-                    return (
-                      <a
-                        key={novel.key}
-                        href={novel.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={name}
-                        title={name}
-                        className="group flex flex-col items-center gap-2 w-[4.75rem] md:w-[5.25rem] text-center"
+              <WorksCard title={t.novels}>
+                {novels.map((novel) => {
+                  const name = novelName(novel.key)
+                  return (
+                    <a
+                      key={novel.key}
+                      href={novel.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name}
+                      title={name}
+                      className={`group ${worksTileClass}`}
+                    >
+                      <Image
+                        src={novel.src}
+                        alt={name}
+                        width={72}
+                        height={100}
+                        className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover object-top"
+                      />
+                      <span className="inline-flex items-center gap-0.5 text-xs md:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
+                        <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
+                        <LinkArrow />
+                      </span>
+                    </a>
+                  )
+                })}
+              </WorksCard>
+
+              <WorksCard title={t.games}>
+                {games.map((game) => (
+                  <div key={game.key} className={worksTileClass} aria-label={`${t.games}: ${t.inDev}`} title={t.inDev}>
+                    <Image
+                      src={game.src}
+                      alt=""
+                      width={72}
+                      height={100}
+                      className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover"
+                    />
+                    <span className="max-w-[4.75rem] md:max-w-[5.25rem] text-xs md:text-sm font-medium leading-tight text-foreground/55">
+                      {t.inDev}
+                    </span>
+                  </div>
+                ))}
+              </WorksCard>
+
+              <WorksCard title={t.illustrations}>
+                {illustrations.map(({ id, title, hex, path, href }) => {
+                  const label = t.illustrationLabels[id]
+                  return (
+                    <a
+                      key={id}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className={`group ${worksTileClass}`}
+                    >
+                      <span
+                        className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] shadow-sm border border-black/[0.06] bg-white flex items-center justify-center"
+                        aria-hidden="true"
                       >
-                        <Image
-                          src={novel.src}
-                          alt={name}
-                          width={72}
-                          height={100}
-                          className="w-16 h-[5.5rem] md:w-[72px] md:h-[100px] rounded-[14px] shadow-sm object-cover object-top"
-                        />
-                        <span className="inline-flex items-center gap-0.5 text-xs md:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
-                          <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{name}</span>
-                          <ArrowUpRight className="w-3 h-3 shrink-0 text-foreground/30 group-hover:text-foreground/55 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                        </span>
-                      </a>
-                    )
-                  })}
-                </div>
-              </div>
+                        <BrandIcon path={path} title={title} hex={hex} className="w-8 h-8 md:w-9 md:h-9" />
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-xs md:text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">
+                        <span className="truncate max-w-[4.75rem] md:max-w-[5.25rem]">{label}</span>
+                        <LinkArrow />
+                      </span>
+                    </a>
+                  )
+                })}
+              </WorksCard>
             </div>
           </div>
         </section>
