@@ -28,8 +28,7 @@ const content = {
       app2: {
         name: "为你",
         tagline: "一份用心准备的礼物",
-        description: "正在精心打磨中",
-        year: "2027",
+        status: "开发中",
       },
       app3: {
         name: "回响",
@@ -80,8 +79,7 @@ const content = {
       app2: {
         name: "為你",
         tagline: "一份用心準備的禮物",
-        description: "正在精心打磨中",
-        year: "2027",
+        status: "開發中",
       },
       app3: {
         name: "回響",
@@ -132,8 +130,7 @@ const content = {
       app2: {
         name: "For You",
         tagline: "A gift crafted with care",
-        description: "Being carefully crafted",
-        year: "2027",
+        status: "In Development",
       },
       app3: {
         name: "Echo",
@@ -345,27 +342,37 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
 
             {/* App 2: 为你 — display only (no public link while in development) */}
             <div className="rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 md:col-start-1 md:row-start-3">
-              <div className="flex items-center gap-4 mb-4">
+              <div className="mb-4 w-full text-center">
+                <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.status}</h3>
+                <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
+              </div>
+              <div className="w-full flex items-center justify-between">
                 <Image
                   src="/foryou-icon.jpg"
                   alt={t.work.app2.name}
                   width={64}
                   height={64}
-                  className="rounded-[14px] shadow-sm"
+                  className="w-16 h-16 rounded-[14px] shadow-sm object-cover"
                 />
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.name}</h3>
-                  </div>
-                  <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
-                </div>
+                <span className="w-16 h-16 rounded-[14px] overflow-hidden bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
+                  <Image
+                    src="/the-thousand-year-cat-icon.png"
+                    alt="喵千岁"
+                    width={64}
+                    height={64}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <span className="w-16 h-16 rounded-[14px] overflow-hidden flex items-center justify-center">
+                  <Image
+                    src="/hot-springs-together-icon.png"
+                    alt="泡温泉"
+                    width={64}
+                    height={64}
+                    className="w-full h-full object-contain"
+                  />
+                </span>
               </div>
-              <p className="text-foreground/45 leading-[1.8] text-sm mb-4">
-                {t.work.app2.description}
-              </p>
-              <p className="text-foreground/30 text-xs tracking-widest uppercase">
-                {t.work.app2.year}
-              </p>
             </div>
 
             {/* Author: AAAcat */}
