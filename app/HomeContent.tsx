@@ -36,6 +36,12 @@ const content = {
         description: "让每一次提醒，都有诗意",
         year: "2026",
       },
+      app4: {
+        name: "TroveBench",
+        tagline: "AI 加速创作，你掌握全局",
+        description: "管理本地素材，组织创作项目，让 AI 成为你的创作助手",
+        year: "2026",
+      },
     },
     authors: {
       title: "作者",
@@ -87,6 +93,12 @@ const content = {
         description: "讓每一次提醒，都有詩意",
         year: "2026",
       },
+      app4: {
+        name: "TroveBench",
+        tagline: "AI 加速創作，你掌握全局",
+        description: "管理本地素材，組織創作項目，讓 AI 成為你的創作助手",
+        year: "2026",
+      },
     },
     authors: {
       title: "作者",
@@ -136,6 +148,12 @@ const content = {
         name: "Echo",
         tagline: "Let every reminder be poetic",
         description: "Let every reminder be poetic",
+        year: "2026",
+      },
+      app4: {
+        name: "TroveBench",
+        tagline: "Create faster with AI. Stay in control.",
+        description: "Manage local assets, organize projects and let AI assist your creative work",
         year: "2026",
       },
     },
@@ -395,7 +413,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
             </div>
 
             {/* App 3: 回响 ECHO */}
-            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-2 md:row-span-2 md:self-start">
+            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-2">
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/echo-icon.png"
@@ -417,6 +435,32 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
               </p>
               <p className="text-foreground/30 text-xs tracking-widest uppercase">
                 {t.work.app3.year}
+              </p>
+            </a>
+
+            {/* App 4: TroveBench */}
+            <a href="https://www.trovebench.com/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-3">
+              <div className="flex items-center gap-4 mb-4">
+                <Image
+                  src="/trovebench-icon.png"
+                  alt={t.work.app4.name}
+                  width={64}
+                  height={64}
+                  className="w-16 h-16 shrink-0 object-contain drop-shadow-sm"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-xl md:text-2xl font-medium">{t.work.app4.name}</h3>
+                    <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                  <p className="text-base text-foreground/60 mt-0.5">{t.work.app4.tagline}</p>
+                </div>
+              </div>
+              <p className="text-foreground/45 leading-[1.8] text-sm mb-4">
+                {t.work.app4.description}
+              </p>
+              <p className="text-foreground/30 text-xs tracking-widest uppercase">
+                {t.work.app4.year}
               </p>
             </a>
 
