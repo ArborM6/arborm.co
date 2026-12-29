@@ -15,6 +15,7 @@ import {
   siInstagram,
 } from "simple-icons"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
+import { catScroll, hotSprings } from "./games"
 
 const content = {
   "zh-Hans": {
@@ -223,14 +224,6 @@ const novels = [
   },
 ]
 
-// Game titles and store pages stay private until announced: tiles are never links.
-const games: { key: "a" | "b"; src: string; tileClass: string }[] = [
-  // White-field icon: same subtle edge as the 花瓣 tile so it does not wash out on the light card.
-  { key: "a", src: "/the-thousand-year-cat-icon.png", tileClass: "bg-white border border-black/[0.06] shadow-sm" },
-  // Icon has its own rounded shape and baked shadow; a box shadow would peek past its larger corner radius.
-  { key: "b", src: "/hot-springs-together-icon.png", tileClass: "" },
-]
-
 // Official brand assets: ArtStation brand pack logomark (dark), Pixiv CDN apple-touch-icon, huaban.com header logo.
 const illustrations: {
   id: IllustrationId
@@ -340,7 +333,7 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
             <span>{t.back}</span>
           </Link>
           <span className="text-center text-base font-medium">Yoko</span>
-          <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-end gap-0.5 sm:gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
             <button
               onClick={() => switchLang(defaultZhLang)}
               className={`px-1.5 py-0.5 rounded transition-colors ${lang === defaultZhLang ? "text-foreground bg-black/[0.04]" : "hover:text-foreground"}`}
@@ -506,19 +499,28 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
               </WorksCard>
 
               <WorksCard title={t.games}>
-                {games.map((game) => (
-                  <div key={game.key} className={worksTileClass} aria-label={`${t.games}: ${t.inDev}`} title={t.inDev}>
-                    <span
-                      className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] overflow-hidden flex items-center justify-center ${game.tileClass}`}
-                      aria-hidden="true"
-                    >
-                      <Image src={game.src} alt="" width={72} height={72} className="w-full h-full object-contain" />
-                    </span>
-                    <span className="max-w-[4.75rem] md:max-w-[5.25rem] text-xs md:text-sm font-medium leading-tight text-foreground/55">
-                      {t.inDev}
-                    </span>
-                  </div>
-                ))}
+                <a href={catScroll.href} target="_blank" rel="noopener noreferrer" className={`group ${worksTileClass}`}>
+                  <Image
+                    src={catScroll.icon}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-[14px] bg-white border border-black/[0.06] shadow-sm object-contain"
+                  />
+                  <span className="text-xs md:text-sm font-medium leading-tight text-foreground/80 group-hover:text-foreground transition-colors [&>svg]:inline-block">
+                    {catScroll.name[lang]} <LinkArrow />
+                  </span>
+                </a>
+                <div className={worksTileClass} title={hotSprings.name[lang]}>
+                  <Image
+                    src={hotSprings.icon}
+                    alt={hotSprings.name[lang]}
+                    width={72}
+                    height={72}
+                    className="w-16 h-16 md:w-[72px] md:h-[72px] object-contain"
+                  />
+                  <span className="text-xs md:text-sm font-medium leading-tight text-foreground/55">{t.inDev}</span>
+                </div>
               </WorksCard>
 
               <WorksCard title={t.illustrations}>

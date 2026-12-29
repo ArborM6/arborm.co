@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
+import WorkSwitcher from "./WorkSwitcher"
+import { catScroll, hotSprings } from "./yoko/games"
 
 const content = {
   'zh-Hans': {
@@ -18,18 +20,21 @@ const content = {
     },
     work: {
       title: "作品",
-      app: {
+      inDev: "开发中",
+      showWork: (name: string) => `切换到${name}`,
+      banyanDay: {
         name: "独木成林",
         tagline: "让每一天都值得记录",
         description: "愿我们每个人都能成为更丰富的自己",
-        note: "",
         year: "2026",
       },
-      app2: {
-        name: "为你",
-        tagline: "一份用心准备的礼物",
-        status: "开发中",
+      forYouTagline: "一份用心准备的礼物",
+      catScroll: {
+        tagline: "华夏风物集",
+        description: "跟随白猫，走进二十一朝的四季画卷",
+        year: "2026",
       },
+      hotSpringsTagline: "听听雨，泡个汤，聊聊天",
       app3: {
         name: "回响",
         tagline: "让每一次提醒，都有诗意",
@@ -75,18 +80,21 @@ const content = {
     },
     work: {
       title: "作品",
-      app: {
+      inDev: "開發中",
+      showWork: (name: string) => `切換到${name}`,
+      banyanDay: {
         name: "獨木成林",
         tagline: "讓每一天都值得記錄",
         description: "願我們每個人都能成為更豐富的自己",
-        note: "",
         year: "2026",
       },
-      app2: {
-        name: "為你",
-        tagline: "一份用心準備的禮物",
-        status: "開發中",
+      forYouTagline: "一份用心準備的禮物",
+      catScroll: {
+        tagline: "華夏風物集",
+        description: "跟隨白貓，走進二十一朝的四季畫卷",
+        year: "2026",
       },
+      hotSpringsTagline: "聽聽雨，泡個湯，聊聊天",
       app3: {
         name: "回響",
         tagline: "讓每一次提醒，都有詩意",
@@ -132,18 +140,21 @@ const content = {
     },
     work: {
       title: "Work",
-      app: {
+      inDev: "In Development",
+      showWork: (name: string) => `Show ${name}`,
+      banyanDay: {
         name: "BanyanDay",
         tagline: "Make every day worth remembering",
         description: "May each of us become a richer self",
-        note: "",
         year: "2026",
       },
-      app2: {
-        name: "For You",
-        tagline: "A gift crafted with care",
-        status: "In Development",
+      forYouTagline: "A gift crafted with care",
+      catScroll: {
+        tagline: "Scrolls of Huaxia",
+        description: "Follow a white cat through the seasons of 21 dynasties",
+        year: "2026",
       },
+      hotSpringsTagline: "Soak, chat and listen to the rain",
       app3: {
         name: "Echo",
         tagline: "Let every reminder be poetic",
@@ -207,8 +218,8 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
     <main className="min-h-screen bg-white text-foreground font-[system-ui,'PingFang_SC','Noto_Sans_SC','Hiragino_Sans_GB','Microsoft_YaHei',sans-serif]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-black/[0.04]">
-        <nav className="max-w-6xl mx-auto grid grid-cols-3 items-center px-4 py-2.5 md:px-10 md:py-4">
-          <a href="/" className="flex items-center gap-2.5">
+        <nav className="max-w-6xl mx-auto grid grid-cols-[auto_1fr_auto] sm:grid-cols-3 items-center px-4 py-2.5 md:px-10 md:py-4">
+          <a href="/" className="flex items-center gap-1.5 sm:gap-2.5">
             <Image
               src="/arborm-logo.png?v=20260517"
               alt="ArborM Logo"
@@ -216,12 +227,12 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
               height={40}
               className="object-contain grayscale"
             />
-            <div className="flex flex-col">
+            <div className="hidden min-[360px]:flex flex-col">
               <span className="text-lg font-medium tracking-wide">阿博木</span>
               <span className="text-[11px] text-muted-foreground tracking-[0.2em] uppercase">ArborM</span>
             </div>
           </a>
-          <div className="flex items-center justify-center gap-8">
+          <div className="flex items-center justify-center gap-3 sm:gap-8">
             <button
               onClick={() => scrollToSection("work")}
               className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
@@ -235,7 +246,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
               {t.nav.contact}
             </button>
           </div>
-          <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-end gap-0.5 sm:gap-1.5 whitespace-nowrap text-xs text-muted-foreground">
             <button
               onClick={() => switchLang(defaultZhLang)}
               className={`px-1.5 py-0.5 rounded transition-colors ${lang === defaultZhLang ? "text-foreground bg-black/[0.04]" : "hover:text-foreground"}`}
@@ -327,71 +338,35 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
               <p className="text-sm text-foreground/50">{t.authors.yoko.bio}</p>
             </div>
 
-            {/* App 1: 独木成林 */}
-            <a href="https://banyanforest.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-1 md:row-start-2">
-              <div className="flex items-center gap-4 mb-4">
-                <Image
-                  src="/dumuchenglin-icon.jpg"
-                  alt={t.work.app.name}
-                  width={64}
-                  height={64}
-                  className="rounded-[14px] shadow-sm"
-                />
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl md:text-2xl font-medium">{t.work.app.name}</h3>
-                    <ArrowUpRight className="w-4 h-4 text-foreground/30 group-hover:text-foreground/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  </div>
-                  <p className="text-base text-foreground/60 mt-0.5">{t.work.app.tagline}</p>
-                </div>
-              </div>
-              <p className="text-foreground/45 leading-[1.8] text-sm mb-2">
-                {t.work.app.description}
-              </p>
-              {t.work.app.note && (
-                <p className="text-foreground/45 leading-[1.8] text-sm mb-4">
-                  {t.work.app.note}
-                </p>
-              )}
-              <p className="text-foreground/30 text-xs tracking-widest uppercase">
-                {t.work.app.year}
-              </p>
-            </a>
-
-            {/* App 2: 为你 — display only (no public link while in development) */}
-            <div className="rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 md:col-start-1 md:row-start-3">
-              <div className="mb-4 w-full text-center">
-                <h3 className="text-xl md:text-2xl font-medium">{t.work.app2.status}</h3>
-                <p className="text-base text-foreground/60 mt-0.5">{t.work.app2.tagline}</p>
-              </div>
-              <div className="w-full flex items-center justify-between">
-                <Image
-                  src="/foryou-icon.jpg"
-                  alt={t.work.app2.name}
-                  width={64}
-                  height={64}
-                  className="w-16 h-16 rounded-[14px] shadow-sm object-cover"
-                />
-                <span className="w-16 h-16 rounded-[14px] overflow-hidden bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
-                  <Image
-                    src="/the-thousand-year-cat-icon.png"
-                    alt="喵千岁"
-                    width={64}
-                    height={64}
-                    className="w-full h-full object-contain"
-                  />
-                </span>
-                <span className="w-16 h-16 rounded-[14px] overflow-hidden flex items-center justify-center">
-                  <Image
-                    src="/hot-springs-together-icon.png"
-                    alt="泡温泉"
-                    width={64}
-                    height={64}
-                    className="w-full h-full object-contain"
-                  />
-                </span>
-              </div>
-            </div>
+            <WorkSwitcher
+              className="md:col-start-1 md:row-start-2"
+              labels={t.work}
+              featured={{
+                ...t.work.banyanDay,
+                icon: "/dumuchenglin-icon.jpg",
+                href: "https://banyanforest.arborm.co/",
+              }}
+              upcoming={{
+                name: "For You",
+                icon: "/foryou-icon.jpg",
+                tagline: t.work.forYouTagline,
+              }}
+            />
+            <WorkSwitcher
+              className="md:col-start-1 md:row-start-3"
+              labels={t.work}
+              featured={{
+                ...t.work.catScroll,
+                name: catScroll.name[lang],
+                icon: catScroll.icon,
+                href: catScroll.href,
+              }}
+              upcoming={{
+                name: hotSprings.name[lang],
+                icon: hotSprings.icon,
+                tagline: t.work.hotSpringsTagline,
+              }}
+            />
 
             {/* Author: AAAcat */}
             <div className="flex flex-col items-center text-center mt-6 md:mt-0 md:col-start-3 md:row-start-1">
