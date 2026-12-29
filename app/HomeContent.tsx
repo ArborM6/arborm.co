@@ -6,7 +6,7 @@ import Link from "next/link"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
 import WorkSwitcher from "./WorkSwitcher"
-import { catScroll, hotSprings } from "./yoko/games"
+import { capybara, catScroll } from "./yoko/games"
 
 const content = {
   'zh-Hans': {
@@ -30,11 +30,11 @@ const content = {
       },
       forYouTagline: "一份用心准备的礼物",
       catScroll: {
-        tagline: "华夏风物集",
-        description: "跟随白猫，走进二十一朝的四季画卷",
+        tagline: "即将上线",
+        description: "一只猫的念念不忘",
         year: "2026",
       },
-      hotSpringsTagline: "听听雨，泡个汤，聊聊天",
+      capybaraTagline: "放松一下",
       app3: {
         name: "回响",
         tagline: "让每一次提醒，都有诗意",
@@ -90,11 +90,11 @@ const content = {
       },
       forYouTagline: "一份用心準備的禮物",
       catScroll: {
-        tagline: "華夏風物集",
-        description: "跟隨白貓，走進二十一朝的四季畫卷",
+        tagline: "即將上線",
+        description: "一隻貓的念念不忘",
         year: "2026",
       },
-      hotSpringsTagline: "聽聽雨，泡個湯，聊聊天",
+      capybaraTagline: "放鬆一下",
       app3: {
         name: "回響",
         tagline: "讓每一次提醒，都有詩意",
@@ -150,11 +150,11 @@ const content = {
       },
       forYouTagline: "A gift crafted with care",
       catScroll: {
-        tagline: "Scrolls of Huaxia",
-        description: "Follow a white cat through the seasons of 21 dynasties",
+        tagline: "Coming soon",
+        description: "What a cat can’t forget",
         year: "2026",
       },
-      hotSpringsTagline: "Soak, chat and listen to the rain",
+      capybaraTagline: "Take it easy",
       app3: {
         name: "Echo",
         tagline: "Let every reminder be poetic",
@@ -362,9 +362,9 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
                 href: catScroll.href,
               }}
               upcoming={{
-                name: hotSprings.name[lang],
-                icon: hotSprings.icon,
-                tagline: t.work.hotSpringsTagline,
+                name: capybara.name[lang],
+                icon: capybara.icon,
+                tagline: t.work.capybaraTagline,
               }}
             />
 

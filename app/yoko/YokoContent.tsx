@@ -15,7 +15,7 @@ import {
   siInstagram,
 } from "simple-icons"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
-import { catScroll, hotSprings } from "./games"
+import { capybara, catScroll } from "./games"
 
 const content = {
   "zh-Hans": {
@@ -511,10 +511,10 @@ export default function YokoContent({ initialLang }: { initialLang: LangKey }) {
                     {catScroll.name[lang]} <LinkArrow />
                   </span>
                 </a>
-                <div className={worksTileClass} title={hotSprings.name[lang]}>
+                <div className={worksTileClass} title={capybara.name[lang]}>
                   <Image
-                    src={hotSprings.icon}
-                    alt={hotSprings.name[lang]}
+                    src={capybara.icon}
+                    alt={capybara.name[lang]}
                     width={72}
                     height={72}
                     className="w-16 h-16 md:w-[72px] md:h-[72px] object-contain"

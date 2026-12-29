@@ -8,11 +8,11 @@ export const catScroll = {
   },
 }
 
-export const hotSprings = {
-  icon: "/hot-springs-together-icon.png",
+export const capybara = {
+  icon: "/capybara-icon.png",
   name: {
-    "zh-Hans": "泡温泉",
-    "zh-Hant": "泡溫泉",
-    en: "Hot Springs Together",
+    "zh-Hans": "卡皮巴拉",
+    "zh-Hant": "卡皮巴拉",
+    en: "Capybara",
   },
 }
