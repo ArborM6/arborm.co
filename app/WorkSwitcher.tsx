@@ -11,9 +11,18 @@ type Work = {
 
 type WorkSwitcherProps = {
   className: string
+  category: string
   featured: Work & { href: string; description: string; year: string }
   upcoming: Work
   labels: { inDev: string; showWork: (name: string) => string }
+}
+
+export function WorkCategory({ children }: { children: string }) {
+  return (
+    <p className="pt-5 md:pt-6 mb-4 text-sm font-medium tracking-[0.2em] text-foreground/45 uppercase text-center">
+      {children}
+    </p>
+  )
 }
 
 function WorkHeading({ work, linked }: { work: Work; linked?: boolean }) {
@@ -39,15 +48,16 @@ function WorkHeading({ work, linked }: { work: Work; linked?: boolean }) {
   )
 }
 
-export default function WorkSwitcher({ className, featured, upcoming, labels }: WorkSwitcherProps) {
+export default function WorkSwitcher({ className, category, featured, upcoming, labels }: WorkSwitcherProps) {
   const [showUpcoming, setShowUpcoming] = useState(false)
   const buttonLabel = labels.showWork(showUpcoming ? featured.name : upcoming.name)
-  const panelClass = "col-start-1 row-start-1 min-w-0 p-6 md:p-8 transition-[opacity,transform,visibility] duration-300 motion-reduce:transition-none"
+  const panelClass = "col-start-1 row-start-2 min-w-0 px-6 pb-6 md:px-8 md:pb-8 transition-[opacity,transform,visibility] duration-300 motion-reduce:transition-none"
 
   return (
     <div className={cn("relative grid min-w-0", className)}>
-      {/* Both panels size the same grid cell so switching never shifts the next card. */}
-      <div className="grid grid-cols-1 overflow-hidden rounded-2xl bg-neutral-50 border border-black/[0.06]">
+      {/* The category stays in the first row while the panels share the second. */}
+      <div className="relative grid grid-cols-1 grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-neutral-50 border border-black/[0.06] has-[a:hover]:bg-neutral-100">
+        <WorkCategory>{category}</WorkCategory>
         <a
           href={featured.href}
           target="_blank"
@@ -55,7 +65,7 @@ export default function WorkSwitcher({ className, featured, upcoming, labels }: 
           inert={showUpcoming}
           className={cn(
             panelClass,
-            "group flex flex-col rounded-2xl hover:bg-neutral-100 focus-visible:-outline-offset-4",
+            "group flex flex-col before:absolute before:inset-0 focus-visible:-outline-offset-4",
             showUpcoming && "invisible opacity-0 motion-safe:-translate-x-4"
           )}
         >

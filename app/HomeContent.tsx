@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Mail } from "lucide-react"
 import { LangKey, isWorld, defaultZhLang, updateLangInBrowser, getLangFromURL, REGION } from "@/lib/lang"
-import WorkSwitcher from "./WorkSwitcher"
+import WorkSwitcher, { WorkCategory } from "./WorkSwitcher"
 import { capybara, catScroll } from "./yoko/games"
 
 const content = {
@@ -20,6 +20,7 @@ const content = {
     },
     work: {
       title: "作品",
+      categories: { apps: "应用", games: "游戏", tools: "工具" },
       inDev: "开发中",
       showWork: (name: string) => `切换到${name}`,
       banyanDay: {
@@ -80,6 +81,7 @@ const content = {
     },
     work: {
       title: "作品",
+      categories: { apps: "應用", games: "遊戲", tools: "工具" },
       inDev: "開發中",
       showWork: (name: string) => `切換到${name}`,
       banyanDay: {
@@ -140,6 +142,7 @@ const content = {
     },
     work: {
       title: "Work",
+      categories: { apps: "Apps", games: "Games", tools: "Tools" },
       inDev: "In Development",
       showWork: (name: string) => `Show ${name}`,
       banyanDay: {
@@ -340,6 +343,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
 
             <WorkSwitcher
               className="md:col-start-1 md:row-start-2"
+              category={t.work.categories.apps}
               labels={t.work}
               featured={{
                 ...t.work.banyanDay,
@@ -354,6 +358,7 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
             />
             <WorkSwitcher
               className="md:col-start-1 md:row-start-3"
+              category={t.work.categories.games}
               labels={t.work}
               featured={{
                 ...t.work.catScroll,
@@ -388,7 +393,8 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
             </div>
 
             {/* App 3: 回响 ECHO */}
-            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-2">
+            <a href="https://echo.arborm.co/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] px-6 pb-6 md:px-8 md:pb-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-colors duration-300 md:col-start-3 md:row-start-2">
+              <WorkCategory>{t.work.categories.apps}</WorkCategory>
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/echo-icon.png"
@@ -414,7 +420,8 @@ export default function HomeContent({ initialLang }: { initialLang: LangKey }) {
             </a>
 
             {/* App 4: TroveBench */}
-            <a href="https://www.trovebench.com/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] p-6 md:p-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-all duration-300 md:col-start-3 md:row-start-3">
+            <a href="https://www.trovebench.com/" target="_blank" rel="noopener noreferrer" className="block group cursor-pointer rounded-2xl bg-neutral-50 border border-black/[0.06] px-6 pb-6 md:px-8 md:pb-8 hover:bg-neutral-100 hover:border-black/[0.12] transition-colors duration-300 md:col-start-3 md:row-start-3">
+              <WorkCategory>{t.work.categories.tools}</WorkCategory>
               <div className="flex items-center gap-4 mb-4">
                 <Image
                   src="/trovebench-icon.png"
